@@ -126,7 +126,7 @@ function draw(){
   if(mvp.width){const w=82*(1+Math.sin(performance.now()/300)*.06),h=w*mvp.height/mvp.width;x.save();x.translate(422,108+Math.sin(performance.now()/400)*3);x.rotate(.16+Math.sin(performance.now()/500)*.05);x.drawImage(mvp,-w/2,-h/2,w,h);x.restore()}
   fit(HEROES[pick].img,240,(state==='menu'?300:345)+Math.sin(performance.now()/250)*12,220,state==='menu'?190:200);
   if(state==='menu'){text(HEROES[pick].name,440,28);drawButtons()}else text(musicBuf===undefined?'Loading...':'Click',530,34)}
- else if(state==='ready'){text('Lipad Dagat',170,60,'#ffd23f');text('Tap to f\u200Clap',470,26);if(best)text('Best '+best,510,24)}
+ else if(state==='ready'){text('Ready!',170,60,'#ffd23f');text('Tap to f\u200Clap',470,26);if(best)text('Best '+best,510,24)}
  else if(state==='play')text(score,100,64);
  else{text('Game over',220,56,'#ffd23f');text('Score '+score,300,38);text('Best '+best,345,30);text('Click to try again',440,26);drawButtons()}}
 function openMenu(){if(musicBuf===undefined)return;try{ac.resume()}catch(e){}initCrash();go('menu')}
